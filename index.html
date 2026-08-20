@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futebol Feminino em Atibaia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Futebol Feminino</h1>
+        <p>A força das mulheres nos gramados!</p>
+            <p>O lugar de mulher e onde ela quiser!</p>
+    </header>
+
+    <main>
+        <!-- Seção: Galeria de Fotos Interativa com Curtidas Unicas -->
+        <section>
+            <h2>Galeria dos Times Locais</h2>
+            <p>Clique na foto para ampliar ou apoie nossas atletas deixando sua curtida:</p>
+            <div class="galeria">
+                <div class="galeria-item">
+                    <img src="https://picsum.photos" alt="Treino do Real Atibaia FC no Estádio Salvador Russani" class="galeria-img">
+                    <div class="legenda">Real Atibaia FC - Treino Técnico</div>
+                    <div class="curtidas-container">
+                        <button class="btn-curtir" data-foto="1">❤️ Curtir</button>
+                        <span class="contador-curtidas" id="likes-1">0 curtidas</span>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://picsum.photos" alt="Time do Grêmio Recreativo Cerejeiras reunido" class="galeria-img">
+                    <div class="legenda">G.R. Cerejeiras - Pré-jogo</div>
+                    <div class="curtidas-container">
+                        <button class="btn-curtir" data-foto="2">❤️ Curtir</button>
+                        <span class="contador-curtidas" id="likes-2">0 curtidas</span>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://picsum.photos" alt="Inter Atibaia comemora gol no campeonato municipal" class="galeria-img">
+                    <div class="legenda">Inter Atibaia - Comemoração</div>
+                    <div class="curtidas-container">
+                        <button class="btn-curtir" data-foto="3">❤️ Curtir</button>
+                        <span class="contador-curtidas" id="likes-3">0 curtidas</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal para Ampliar Foto -->
+        <div id="fotoModal" class="modal">
+            <span class="fechar">&times;</span>
+            <img class="modal-conteudo" id="imgAmpliada">
+            <div id="modalLegenda"></div>
+        </div>
+
+        <!-- Seção: Tabela de Classificação Dinâmica com Memória -->
+        <section>
+            <h2>Campeonato Municipal de Atibaia</h2>
+            <p>Os resultados digitados ficam salvos automaticamente no seu navegador!</p>
+            
+            <div class="simulador-box">
+                <h3>Simulador de Resultados</h3>
+                <form id="formJogo">
+                    <div class="jogo-linha">
+                        <select id="timeA" required>
+                            <option value="">Time da Casa</option>
+                            <option value="Real Atibaia FC">Real Atibaia FC</option>
+                            <option value="G.R. Cerejeiras">G.R. Cerejeiras</option>
+                            <option value="Inter Atibaia">Inter Atibaia</option>
+                            <option value="União Alvinópolis">União Alvinópolis</option>
+                            <option value="Esporte Maristela">Esporte Maristela</option>
+                        </select>
+                        <input type="number" id="golsA" min="0" placeholder="0" required>
+                        <span>x</span>
+                        <input type="number" id="golsB" min="0" placeholder="0" required>
+                        <select id="timeB" required>
+                            <option value="">Time Visitante</option>
+                            <option value="Real Atibaia FC">Real Atibaia FC</option>
+                            <option value="G.R. Cerejeiras">G.R. Cerejeiras</option>
+                            <option value="Inter Atibaia">Inter Atibaia</option>
+                            <option value="União Alvinópolis">União Alvinópolis</option>
+                            <option value="Esporte Maristela">Esporte Maristela</option>
+                        </select>
+                    </div>
+                    <div class="botoes-tabela-linha">
+                        <button type="submit" class="btn-azul">Computar Jogo</button>
+                        <button type="button" id="btnResetTabela" class="btn-cinza">Resetar Campeonato</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="tabela-container">
+                <table class="tabela-classificacao">
+                    <thead>
+                        <tr>
+                            <th>Pos</th>
+                            <th>Time</th>
+                            <th>P</th>
+                            <th>J</th>
+                            <th>V</th>
+                            <th>SG</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoTabela"></tbody>
+                </table>
+            </div>
+        </section>
+        <!-- Seção: Inscrição -->
+        <section>
+            <h2>Participe: Inscrição para Peneira / Treinos</h2>
+            <form id="formInscricao">
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" required>
+                <label for="idade">Idade:</label>
+                <input type="number" id="idade" required>
+                <label for="posicao">Posição Favorita:</label>
+                <input type="text" id="posicao" placeholder="Ex: Atacante, Zagueira..." required>
+                <button type="submit">Enviar Inscrição</button>
+            </form>
+            <p id="msgInscricao" class="mensagem-sucesso"></p>
+
+            <!-- NOVO CONTROLE: Lista de Atletas Inscritas, Filtros e Exportação -->
+            <div style="margin-top: 30px;">
+                <h3>Atletas Cadastradas</h3>
+                
+                <!-- Filtro por Idade -->
+                <div style="margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <label for="filtroIdade" style="margin: 0; font-weight: normal;">Filtrar por Idade:</label>
+                    <select id="filtroIdade" style="width: auto; padding: 5px; margin: 0; border: 2px solid #ffea00; border-radius: 4px;">
+                        <option value="todos">Todas as idades</option>
+                        <option value="sub15">Sub-15 (Até 15 anos)</option>
+                        <option value="sub17">Sub-17 (16 e 17 anos)</option>
+                        <option value="adulto">Adulto (18 anos ou mais)</option>
+                    </select>
+                </div>
+
+                <div class="tabela-container">
+                    <table class="tabela-classificacao">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Idade</th>
+                                <th>Posição</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoInscritas">
+                            <!-- Inscrições filtradas aparecem aqui -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Botões de Ação da Lista -->
+                <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" id="btnExportarCSV" class="btn-azul" style="margin: 0; width: auto; background: linear-gradient(45deg, #00b712, #0077b6);">📥 Exportar Planilha (CSV)</button>
+                    <button type="button" id="btnResetInscricoes" class="btn-cinza" style="margin: 0; width: auto;">Limpar Lista de Inscritas</button>
+                </div>
+            </div>
+        </section>
+</section>
+
+        <!-- Seção: Mural -->
+        <section>
+            <h2>Mural de Apoio e Comentários</h2>
+            <form id="formComentario">
+                <label for="nomeComentario">Seu Nome:</label>
+                <input type="text" id="nomeComentario" required>
+
+                <label for="textoComentario">Deixe sua mensagem:</label>
+                <textarea id="textoComentario" rows="3" required></textarea>
+
+                <button type="submit">Comentar</button>
+            </form>
+            <div id="listaComentarios"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
